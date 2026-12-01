@@ -2,7 +2,7 @@ import os,json,urllib.request as u
 R=[i//4+1 for i in range(32)]
 F=[2*(i%4)+i//4%2 for i in range(32)]
 N={chr(97+F[i])+str(R[i]):i for i in range(32)}
-K=[3*(R[i] in(4,5)and 2<=F[i]<6)for i in range(32)]
+K=[4*(R[i] in(4,5)and 2<=F[i]<6)for i in range(32)]
 B=[]
 for i in range(32):
  q=[]
@@ -86,7 +86,7 @@ def Q(A,B2,C,H,t,a,b,q):
  if s>a:a=s
  if q<=0:return a
  v=[m for m in G(A,B2,C,H,t)if m[2]]
- for m in sorted(v,key=lambda m:-len(m[2])):
+ for m in sorted(v,key=lambda m:(-len(m[2]),not m[3])):
   z=D(A,B2,C,H,t,m)
   s=-Q(z[0],z[1],z[2],z[3],1-t,-b,-a,q-1)
   if s>=b:return b
