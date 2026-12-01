@@ -1,8 +1,10 @@
 import os,json,urllib.request as u
+# r2w1 centre bonus 4->5
+# r2w2 advance bonus 7->8
 R=[i//4+1 for i in range(32)]
 F=[2*(i%4)+i//4%2 for i in range(32)]
 N={chr(97+F[i])+str(R[i]):i for i in range(32)}
-K=[4*(R[i] in(4,5)and 2<=F[i]<6)for i in range(32)]
+K=[5*(R[i] in(4,5)and 2<=F[i]<6)for i in range(32)]
 B=[]
 for i in range(32):
  q=[]
@@ -10,8 +12,8 @@ for i in range(32):
   x,y=R[i]+a,F[i]+b
   if 1<=x<9 and 0<=y<8 and(x+y)%2:q.append((a,b,(x-1)*4+y//2))
  B.append(q)
-VA=[100+7*(R[i]-1)+K[i]for i in range(32)]
-VB=[100+7*(8-R[i])+K[i]for i in range(32)]
+VA=[100+8*(R[i]-1)+K[i]for i in range(32)]
+VB=[100+8*(8-R[i])+K[i]for i in range(32)]
 KC=[178+K[i]for i in range(32)]
 n=[0]
 T={}
